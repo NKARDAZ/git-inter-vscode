@@ -209,6 +209,7 @@
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test dist/test/*.test.js",
     "test:integration": "npm run compile && node dist/test/runIntegration.js",
+    "test:hosting": "npm run compile && node --test --test-timeout=180000 dist/test/hosting.js",
     "package": "npm run compile && vsce package",
     "vscode:prepublish": "npm run compile"
   },

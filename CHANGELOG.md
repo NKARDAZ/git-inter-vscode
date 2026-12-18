@@ -20,3 +20,5 @@
 - Added source-path fallback when the artifact target is left empty.
 - Added GitHub account, organization, and repository browsing for **Add source**
   through `gh`.
+- Added Extension Host integration tests and hosting integration coverage for
+  Codeberg, GitLab, Bitbucket, and Gitea.
