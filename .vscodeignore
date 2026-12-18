@@ -11,3 +11,5 @@ REUSE.toml
 tsconfig.json
 **/*.map
 **/*.ts
+.rumdl.toml
+.rumdl_cache/**
