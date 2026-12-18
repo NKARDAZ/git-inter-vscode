@@ -13,11 +13,13 @@ import {
 import { artifactMappings, parseSections, type ArtifactMapping } from "./sectionParser";
 import { gitHubLogin, gitHubOrganizations, gitHubRepositories, repositorySourceName } from "./github";
 import type { RepositoryTreeController } from "./repositoryTreeController";
+import type { ArtifactInspectionDecorations } from "./inspectionDecorations";
 
 export class GitInterConfigurationActions {
 	constructor(
 		private readonly output: vscode.OutputChannel,
 		private readonly repositoryTree: RepositoryTreeController,
+		private readonly inspections: ArtifactInspectionDecorations,
 	) {}
 
 	async addSource(uri: vscode.Uri): Promise<void> {
@@ -431,6 +433,7 @@ export class GitInterConfigurationActions {
 				}
 			}
 			void vscode.window.showInformationMessage(`Git Inter: ${successMessage}`);
+			await this.inspections.refresh(document);
 		} catch (error) {
 			this.reportError(executable, document.uri.fsPath, error);
 		}
@@ -466,6 +469,7 @@ export class GitInterConfigurationActions {
 				this.output.appendLine(output);
 			}
 			void vscode.window.showInformationMessage(`Git Inter: ${successMessage}`);
+			await this.inspections.refresh(document);
 		} catch (error) {
 			this.reportError(executable, document.uri.fsPath, error);
 		}

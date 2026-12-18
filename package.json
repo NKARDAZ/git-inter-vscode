@@ -128,6 +128,58 @@
         "icon": "$(folder-opened)"
       }
     ],
+    "colors": [
+      {
+        "id": "gitInter.outdated.background",
+        "description": "Background for outdated artifact headers.",
+        "defaults": { "dark": "#5a3b00", "light": "#fff1c2", "highContrast": "#5a3b00" }
+      },
+      {
+        "id": "gitInter.outdated.foreground",
+        "description": "Foreground for outdated artifact status.",
+        "defaults": { "dark": "#ffcc66", "light": "#8a5700", "highContrast": "#ffcc66" }
+      },
+      {
+        "id": "gitInter.baseUnavailable.background",
+        "description": "Background for artifacts with an unavailable base commit.",
+        "defaults": { "dark": "#5a1d1d", "light": "#ffe0e0", "highContrast": "#5a1d1d" }
+      },
+      {
+        "id": "gitInter.baseUnavailable.foreground",
+        "description": "Foreground for unavailable base status.",
+        "defaults": { "dark": "#ff8080", "light": "#b02020", "highContrast": "#ff8080" }
+      },
+      {
+        "id": "gitInter.unsynchronized.background",
+        "description": "Background for unsynchronized artifact headers.",
+        "defaults": { "dark": "#3c3c3c", "light": "#eeeeee", "highContrast": "#3c3c3c" }
+      },
+      {
+        "id": "gitInter.unsynchronized.foreground",
+        "description": "Foreground for unsynchronized artifact status.",
+        "defaults": { "dark": "#c5c5c5", "light": "#666666", "highContrast": "#ffffff" }
+      },
+      {
+        "id": "gitInter.up-to-date.background",
+        "description": "Background for up-to-date artifact headers.",
+        "defaults": { "dark": "#173d27", "light": "#e2f4e8", "highContrast": "#173d27" }
+      },
+      {
+        "id": "gitInter.up-to-date.foreground",
+        "description": "Foreground for up-to-date artifact status.",
+        "defaults": { "dark": "#75be8f", "light": "#237a46", "highContrast": "#75be8f" }
+      },
+      {
+        "id": "gitInter.unchanged.background",
+        "description": "Background for artifacts unchanged upstream.",
+        "defaults": { "dark": "#173d27", "light": "#e2f4e8", "highContrast": "#173d27" }
+      },
+      {
+        "id": "gitInter.unchanged.foreground",
+        "description": "Foreground for unchanged upstream status.",
+        "defaults": { "dark": "#75be8f", "light": "#237a46", "highContrast": "#75be8f" }
+      }
+    ],
     "configuration": {
       "title": "Git Inter",
       "properties": {

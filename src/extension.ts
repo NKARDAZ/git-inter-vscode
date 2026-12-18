@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { GitInterConfigurationActions } from "./configurationActions";
 import { GitInterCodeLensProvider } from "./configurationCodeLens";
+import { ArtifactInspectionDecorations } from "./inspectionDecorations";
 import { RepositoryTreeController } from "./repositoryTreeController";
 import type { ArtifactMapping } from "./sectionParser";
 
@@ -8,7 +9,9 @@ export function activate(context: vscode.ExtensionContext): void {
 	const output = vscode.window.createOutputChannel("Git Inter");
 	const repositoryTree = new RepositoryTreeController(output);
 	repositoryTree.register(context);
-	const actions = new GitInterConfigurationActions(output, repositoryTree);
+	const inspections = new ArtifactInspectionDecorations(output);
+	inspections.register(context);
+	const actions = new GitInterConfigurationActions(output, repositoryTree, inspections);
 	context.subscriptions.push(
 		output,
 		vscode.languages.registerCodeLensProvider(

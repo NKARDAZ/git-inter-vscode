@@ -56,6 +56,11 @@ Each action offers two modes:
 - **Locked commits** — reproduce the commits recorded in `.gitinter.lock` with
   `--locked`.
 
+Artifact headers display inline upstream status with line highlighting: up to
+date, unchanged upstream, outdated, unsynchronized, or base unavailable. Hover
+the header for changed paths. Statuses refresh when `.gitinter` or
+`.gitinter.lock` opens and after extension commands.
+
 Command output and diagnostics are available in the **Git Inter** output
 channel.
 

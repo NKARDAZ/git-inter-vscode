@@ -22,3 +22,4 @@
   through `gh`.
 - Added Extension Host integration tests and hosting integration coverage for
   Codeberg, GitLab, Bitbucket, and Gitea.
+- Added inline artifact status decorations backed by `git-inter inspect --json`.
