@@ -1,5 +1,5 @@
 {
-  "name": "git-inter-vscode",
+  "name": "git-inter",
   "displayName": "Git Inter",
   "description": "Language support and configuration actions for Git Inter .gitinter files.",
   "version": "0.1.0",
@@ -203,7 +203,8 @@
     }
   },
   "scripts": {
-    "compile": "tsc -p ./",
+    "compile": "npm run build:icon && tsc -p ./",
+    "build:icon": "node scripts/build-icon.mjs",
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test dist/test/*.test.js",
     "package": "npm run compile && vsce package",
@@ -213,6 +214,7 @@
     "@types/node": "^24.19.5",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2"
   },
   "overrides": {
