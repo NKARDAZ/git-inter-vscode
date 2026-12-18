@@ -67,6 +67,7 @@
         {
           "id": "gitInter.repositoryTree",
           "name": "Repository Source",
+          "icon": "images/logo.svg",
           "visibility": "visible",
           "when": "gitInter.repositoryTree.active"
         }
@@ -207,17 +208,22 @@
     "build:icon": "node scripts/build-icon.mjs",
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test dist/test/*.test.js",
+    "test:integration": "npm run compile && node dist/test/runIntegration.js",
     "package": "npm run compile && vsce package",
     "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
+    "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.5",
     "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
+    "mocha": "^12.0.3",
     "sharp": "^0.35.6",
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "minimatch": "^11.0.13"
+    "minimatch": "^11.0.13",
+    "glob": "^15.0.8"
   }
 }
