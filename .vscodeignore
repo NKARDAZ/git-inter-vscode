@@ -1,0 +1,13 @@
+.vscode/**
+src/**
+dist/test/**
+node_modules/**
+.git-inter/**
+.gitignore
+.gitattributes
+.gitinter
+.gitinter.lock
+REUSE.toml
+tsconfig.json
+**/*.map
+**/*.ts

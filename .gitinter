@@ -1,0 +1,7 @@
+[source "graphics"]
+  repository = "https://github.com/NKARDAZ/Graphics"
+  branch = "shared"
+
+[artifact "graphics"]
+  source = "export/projects/git-inter/icons/logo.svg"
+  target = "images/logo.svg"

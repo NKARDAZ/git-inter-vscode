@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Git Inter",
+  "scopeName": "source.gitinter",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#section" },
+    { "include": "#assignment" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.gitinter",
+      "begin": "[#;]",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.gitinter" }
+      },
+      "end": "$"
+    },
+    "section": {
+      "begin": "^\\s*(?=\\[)",
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "match": "(\\[)\\s*([A-Za-z0-9_.-]+)",
+          "captures": {
+            "1": { "name": "punctuation.definition.entity.begin.section.gitinter" },
+            "2": { "name": "entity.name.section.gitinter" }
+          }
+        },
+        { "include": "#string" },
+        {
+          "match": "\\]",
+          "name": "punctuation.definition.entity.end.section.gitinter"
+        },
+        { "include": "#comment" },
+        {
+          "match": "[^\\s]+",
+          "name": "invalid.illegal.section.gitinter"
+        }
+      ]
+    },
+    "assignment": {
+      "begin": "^\\s*([A-Za-z][A-Za-z0-9_-]*)\\s*(=)",
+      "beginCaptures": {
+        "1": { "name": "support.type.property-name.gitinter" },
+        "2": { "name": "keyword.operator.assignment.gitinter" }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        { "include": "#string" },
+        { "include": "#comment" },
+        {
+          "match": "(?i)(?<![A-Za-z0-9_-])(overwrite|preserve|reject|objects|sparse-checkout|mixed)(?![A-Za-z0-9_-])",
+          "name": "constant.language.gitinter"
+        },
+        {
+          "match": "(?i)(?<![0-9a-f])(?:[0-9a-f]{40}|[0-9a-f]{64})(?![0-9a-f])",
+          "name": "constant.numeric.commit.gitinter"
+        },
+        {
+          "match": "[^#;]+",
+          "name": "string.unquoted.gitinter"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.gitinter",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.gitinter" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.gitinter" }
+      },
+      "patterns": [
+        {
+          "match": "\\\\(?:[\\\\\"nt]|.)",
+          "name": "constant.character.escape.gitinter"
+        }
+      ]
+    }
+  }
+}

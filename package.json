@@ -1,0 +1,221 @@
+{
+  "name": "git-inter-vscode",
+  "displayName": "Git Inter",
+  "description": "Language support and configuration actions for Git Inter .gitinter files.",
+  "version": "0.1.0",
+  "publisher": "YallaNkardaz",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NKARDAZ/git-inter-vscode.git"
+  },
+  "icon": "images/logo.png",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "git-inter",
+    "gitinter",
+    "vendoring"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "gitinter",
+        "aliases": [
+          "Git Inter",
+          "gitinter"
+        ],
+        "extensions": [
+          ".gitinter"
+        ],
+        "filenames": [
+          ".gitinter",
+          ".gitinter.lock"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/logo.svg",
+          "dark": "./images/logo.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gitinter",
+        "scopeName": "source.gitinter",
+        "path": "./syntaxes/gitinter.tmLanguage.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitInter",
+          "title": "Git Inter",
+          "icon": "images/logo.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitInter": [
+        {
+          "id": "gitInter.repositoryTree",
+          "name": "Repository Source",
+          "visibility": "visible",
+          "when": "gitInter.repositoryTree.active"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitInter.addSource",
+        "title": "Add Source",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.addArtifact",
+        "title": "Add Artifact",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.addSourceOrigin",
+        "title": "Add Source Origin",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.syncAll",
+        "title": "Sync All",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.syncSource",
+        "title": "Sync Source",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.removeSource",
+        "title": "Remove Source",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.removeArtifact",
+        "title": "Remove Artifact",
+        "category": "Git Inter"
+      },
+      {
+        "command": "gitInter.repositoryTree.confirm",
+        "title": "Use Selected Paths",
+        "category": "Git Inter",
+        "icon": "$(check)"
+      },
+      {
+        "command": "gitInter.repositoryTree.cancel",
+        "title": "Cancel Repository Selection",
+        "category": "Git Inter",
+        "icon": "$(close)"
+      },
+      {
+        "command": "gitInter.repositoryTree.selectContents",
+        "title": "Select Directory Contents (/*)",
+        "category": "Git Inter",
+        "icon": "$(folder-opened)"
+      }
+    ],
+    "configuration": {
+      "title": "Git Inter",
+      "properties": {
+        "gitInter.executablePath": {
+          "type": "string",
+          "default": "git-inter",
+          "scope": "machine-overridable",
+          "description": "Path to the git-inter executable. The default resolves it from PATH."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitInter.repositoryTree.confirm",
+          "when": "view == gitInter.repositoryTree && gitInter.repositoryTree.hasSelection",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitInter.repositoryTree.cancel",
+          "when": "view == gitInter.repositoryTree",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitInter.repositoryTree.selectContents",
+          "when": "view == gitInter.repositoryTree && viewItem == directory",
+          "group": "inline@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitInter.addSource",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.addArtifact",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.addSourceOrigin",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.syncAll",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.syncSource",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.removeSource",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.removeArtifact",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.repositoryTree.confirm",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.repositoryTree.cancel",
+          "when": "false"
+        },
+        {
+          "command": "gitInter.repositoryTree.selectContents",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "package": "npm run compile && vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.13"
+  }
+}
